@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind : Deployment
+metadata:
+  name: final-was-chat
+  namespace: final-prod
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: final-was-chat
+  template:
+    metadata:
+      labels:
+        app: final-was-chat
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-pull
+      containers: 
+      - name: ss-was-chat
+        image: docker.io/herbeatman/slowstarter:chat-build-5-36b34127fdab
+        ports:
+          - containerPort: 8080
+        envFrom:
+          - secretRef:
+              name: chat-secret

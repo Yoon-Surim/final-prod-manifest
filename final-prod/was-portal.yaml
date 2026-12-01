@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind : Deployment
+metadata:
+  name: final-was-portal
+  namespace: final-prod
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: final-was-portal
+  template:
+    metadata:
+      labels:
+        app: final-was-portal
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-pull
+      containers: 
+      - name: ss-was-portal
+        image: docker.io/herbeatman/slowstarter:portal-build-5-36b34127fdab
+        ports:
+          - containerPort: 8080
+        envFrom:
+          - secretRef:
+              name: portal-secret
