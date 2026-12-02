@@ -25,3 +25,5 @@ spec:
               name: portal-secret
           - configMapRef:
               name: portal-config
+          - configMapRef:
+              name: common-s3-config
