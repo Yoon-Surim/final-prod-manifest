@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secops-detector
+  namespace: final-prod
+  labels:
+    app: secops-detector
+    owner: role-4
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: secops-detector
+  template:
+    metadata:
+      labels:
+        app: secops-detector
+    spec:
+      containers:
+        - name: secops-detector
+          image: docker.io/s00124/secops:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: common-s3-config
+            - secretRef:
+                name: secops-api-keys
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
