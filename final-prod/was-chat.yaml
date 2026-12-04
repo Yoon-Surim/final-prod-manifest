@@ -17,7 +17,7 @@ spec:
         - name: dockerhub-pull
       containers: 
       - name: ss-was-chat
-        image: docker.io/herbeatman/slowstarter:chat-build-6-fa8d412ecb2f
+        image: docker.io/herbeatman/slowstarter:chat-build-7-fe7c621f08af
         ports:
           - containerPort: 8080
         envFrom:
