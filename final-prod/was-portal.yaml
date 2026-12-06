@@ -17,7 +17,7 @@ spec:
         - name: dockerhub-pull
       containers: 
       - name: ss-was-portal
-        image: docker.io/herbeatman/slowstarter:portal-build-7-fe7c621f08af
+        image: docker.io/herbeatman/slowstarter:portal-build-11-922c479fb995
         ports:
           - containerPort: 8080
         envFrom:
